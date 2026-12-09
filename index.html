@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio — Baptiste Vincent</title>
+  <meta name="claude:search" content="Portfolio d'un étudiant en BUT Informatique présenté comme l'écran d'accueil d'une console de salon : démarrage lumineux, sélection de l'utilisateur, vagues de lumière bleue en 3D, rangée de tuiles qui s'ouvrent en plein écran. Chaque tuile mène à une page : profil, expériences, compétences, auto-évaluations BUT 1 et BUT 2, projets avec galerie et pièces jointes, culture, infographies recherche et ambitions, contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!-- Démarrage -->
+  <div class="boot" id="boot">
+    <div class="boot-flash" aria-hidden="true"></div>
+    <div class="boot-users" id="boot-users">
+      <p class="boot-q">Qui utilise ce portfolio ?</p>
+      <button class="user-card" id="boot-start" type="button">
+        <span class="user-pic"><img id="boot-photo" alt="" width="168" height="168" /></span>
+        <span class="user-name" id="boot-name"></span>
+      </button>
+      <p class="boot-hint">Appuyez sur Entrée ou cliquez sur le profil</p>
+    </div>
+    <div class="boot-connect" id="boot-connect" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Connexion de <b id="boot-who"></b>…</span>
+    </div>
+  </div>
+
+  <!-- Accueil -->
+  <main class="home" id="home" hidden>
+    <header class="bar">
+      <nav class="fn" id="fn" aria-label="Raccourcis">
+        <a class="fn-btn" id="fn-github" target="_blank" rel="noopener" data-tip="GitHub"></a>
+        <button class="fn-btn" id="fn-contact" type="button" data-tip="Contact"></button>
+        <button class="fn-btn" id="fn-sound" type="button" data-tip="Son activé" aria-pressed="true"></button>
+        <button class="fn-btn" id="fn-full" type="button" data-tip="Plein écran"></button>
+      </nav>
+      <div class="bar-user">
+        <img id="bar-photo" alt="" width="34" height="34" />
+        <span id="bar-name"></span>
+        <time id="bar-clock"></time>
+      </div>
+    </header>
+
+    <nav class="tiles" aria-label="Sections du portfolio">
+      <ul id="tiles"></ul>
+    </nav>
+
+    <section class="hub" id="hub" aria-live="polite">
+      <p class="hub-desc" id="hub-desc"></p>
+      <div class="hub-row">
+        <button class="hub-start" id="hub-open" type="button">Ouvrir</button>
+        <ul class="hub-cards" id="hub-cards"></ul>
+      </div>
+    </section>
+
+    <p class="help"><kbd>←</kbd> <kbd>→</kbd> choisir · <kbd>↑</kbd> raccourcis · <kbd>Entrée</kbd> ouvrir · <kbd>Échap</kbd> revenir</p>
+  </main>
+
+  <!-- Transition d'ouverture -->
+  <div class="zoom" id="zoom" aria-hidden="true"></div>
+
+  <!-- Page de section -->
+  <section class="page" id="page" role="dialog" aria-modal="true" aria-labelledby="page-title" hidden>
+    <header class="banner" id="banner">
+      <div class="banner-art" id="banner-art"></div>
+      <div class="banner-in">
+        <span class="banner-icon" id="banner-icon" aria-hidden="true"></span>
+        <div>
+          <h1 id="page-title"></h1>
+          <p id="page-desc"></p>
+        </div>
+      </div>
+      <button class="page-close" id="page-close" type="button">Retour</button>
+    </header>
+    <div class="page-body" id="page-body"></div>
+  </section>
+
+  <!-- Visionneuse d'images -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image agrandie" hidden>
+    <button class="lb-btn lb-close" id="lb-close" type="button">Fermer</button>
+    <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Image précédente">‹</button>
+    <figure><img id="lb-img" alt="" /><figcaption id="lb-cap"></figcaption></figure>
+    <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Image suivante">›</button>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
